@@ -605,6 +605,8 @@
   .rangebar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b,0px));z-index:31;display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 20px);white-space:nowrap}
   .rangebar button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:40px}
   .rangebar button:hover,.rangebar button:active{background:var(--soft)}
+  .rangebar .rbadd{color:var(--act)}
+  .rangebar .rbadd.on{background:var(--act);color:#fff}
   .rangebar .rbn{font-size:12px;color:var(--muted);padding:0 6px 0 8px;font-variant-numeric:tabular-nums}
   .rangebar .rbx{font-size:18px;color:var(--muted);padding:8px 11px}
   .rbmore{position:relative}
@@ -635,6 +637,93 @@
   body.rbon.focus .toast{top:calc(14px + env(safe-area-inset-top))}
   .compact header nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:22px}
   body.focus .rangebar{bottom:calc(58px + var(--safe-b,0px))}
+  /* pinned cells stay solid: an edited row's tint sits on top of a solid color so scrolled text can't show through */
+  .gc.rn.chg,.gc.rn.new{background:var(--hdr)}
+  .gc.rn.selr{background:var(--selhdr)}
+  .gc.pin.chg,.gc.pin.chg.lock{background-image:linear-gradient(var(--chg),var(--chg));background-color:var(--surface)}
+  /* status bubbles: dot and text centered together */
+  .pill{box-sizing:border-box;height:26px;padding:1px 10px 0 10px;line-height:1;justify-content:center}
+  .pill .dot{flex:none}
+  .pill.file{justify-content:flex-start}
+  .compact .pill{height:24px;padding:0 8px}
+  .compact .pill.user{padding-top:1px}
+  .pill{flex-shrink:0}
+  #savePill,#netPill{padding-top:.5px}
+  .compact #savePill,.compact #netPill{padding-top:.5px}
+  @media (max-width:560px){ #savePill>span:not(.dot),#netPill>span:not(.dot){display:none} #savePill,#netPill{padding:0 8px} }
+  /* ---- Find bar ---- */
+  .findbar{position:absolute;top:8px;right:14px;z-index:33;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.22);max-width:calc(100% - 20px)}
+  .findbar input{width:220px;min-width:0;flex:1;height:34px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:0 6px;outline:none}
+  .findbar button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;min-width:34px;height:34px;border-radius:8px;cursor:pointer}
+  .findbar button:hover:not(:disabled){background:var(--soft)}
+  .findbar button:disabled{opacity:.35}
+  .fdn{font-size:12px;color:var(--muted);white-space:nowrap;padding:0 6px;font-variant-numeric:tabular-nums}
+  .fdn.none{color:var(--bad,#d64545)}
+  .fdopts{position:absolute;top:calc(100% + 6px);right:0;width:260px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.22)}
+  .fdopts.hidden{display:none}
+  .fdopts select{width:100%;margin-top:4px}
+  .gc.fdhit::after{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--accent) 30%,transparent)}
+  .gc.fdcur::after{background:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+  .compact .findbar{left:8px;right:8px;top:6px}
+  .compact .findbar input{width:auto}
+  /* ---- share reminder ---- */
+  .nudge{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 26px rgba(0,0,0,.25);font-size:14px}
+  .nudge .ndot{width:9px;height:9px;border-radius:50%;background:var(--warn,#e0a321);flex:none}
+  body.walking .nudge{top:calc(70px + env(safe-area-inset-top))}
+  /* ---- Walk mode ---- */
+  .walk{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+  .walk.hidden{display:none}
+  .wkhead{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--head);color:var(--head-ink);flex:none}
+  .wkic{width:42px;height:42px;border-radius:12px;border:0;background:color-mix(in srgb,var(--head-ink) 10%,transparent);color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+  .wkic svg{width:20px;height:20px}
+  .wkic:disabled{opacity:.35}
+  .wkarea{flex:1;min-width:0;font-weight:700}
+  .wkarea select{width:100%;height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--head-ink) 10%,transparent);color:inherit}
+  .wkarea select option{color:#111}
+  .wkleft{font-size:13px;white-space:nowrap;opacity:.9}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wkcard{flex:1;overflow:auto;padding:18px 16px 10px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+  .wkcard.wkflash{animation:wkflash .45s ease-out}
+  @keyframes wkflash{0%{background:transparent}40%{background:color-mix(in srgb,var(--ok) 18%,transparent)}100%{background:transparent}}
+  .wkpos{font-size:13px;color:var(--muted)}
+  .wkok{color:var(--ok);font-weight:700}
+  .wkname{margin:-6px 0 0;font-size:26px;line-height:1.15;letter-spacing:-.01em;word-break:break-word}
+  .wksub{margin:-8px 0 0;color:var(--muted);font-size:14px}
+  .wksteps{display:flex;gap:6px}
+  .wksteps i{flex:1;height:7px;border-radius:99px;background:var(--soft)}
+  .wksteps i.on{background:var(--ok)}
+  .wkfields{display:flex;flex-direction:column;gap:12px}
+  .wkf{display:flex;flex-direction:column;gap:6px}
+  .wkf span{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;gap:5px;align-items:center}
+  .wkf input{height:52px;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:18px;font-weight:600;outline:none}
+  .wkf input:focus{border-color:var(--act);box-shadow:0 0 0 3px color-mix(in srgb,var(--act) 22%,transparent)}
+  .wkf.ro input{background:transparent;color:var(--muted)}
+  .wkswitches{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+  .wkswitches:empty{display:none}
+  .wksw{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;font-size:16px;font-weight:600;cursor:pointer;position:relative}
+  .wksw+.wksw{border-top:1px solid var(--line)}
+  .wksw span{flex:1}
+  .wksw input{position:absolute;opacity:0;width:1px;height:1px}
+  .wksw i{width:52px;height:32px;border-radius:99px;background:var(--soft);position:relative;flex:none;transition:background .15s}
+  .wksw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+  .wksw input:checked+i{background:var(--ok)}
+  .wksw input:checked+i::after{transform:translateX(20px)}
+  .wksw input:focus-visible+i{outline:2px solid var(--act);outline-offset:2px}
+  .wksw.ro{opacity:.6;cursor:default}
+  .wkmore summary{cursor:pointer;font-weight:700;color:var(--act);padding:6px 0}
+  .wkmore[open] summary{margin-bottom:10px}
+  .wknav{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);flex:none;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+  .wknav .btn{flex:1;height:52px;font-size:16px;justify-content:center}
+  .wkdone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+  .wkdone h2{margin:0;font-size:24px}
+  .wkdone p{margin:0;color:var(--muted)}
+  .wkdone .btn{min-width:240px;height:48px;justify-content:center}
+  .wkcheck{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-size:38px;font-weight:800}
+  .dsx .dlab{display:block;margin:14px 0 4px}
+  .dsx .chkrow{display:flex;align-items:flex-start;gap:8px;margin:5px 0;line-height:1.4}
+  .dsx .chkrow input{margin-top:3px;flex:none}
+  .dswarn{margin:14px 0 0;padding:10px 12px 10px 28px;border-radius:10px;background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);font-size:13px;line-height:1.45}
+  .dswarn li+li{margin-top:6px}
   .rcbtns{gap:10px;margin:12px 0 16px;flex-wrap:wrap}
   .rcbtns .btn{flex:1;min-height:44px;justify-content:center}
   .lalt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
@@ -741,6 +830,8 @@
 
 <main>
   <!-- ================= SHEET ================= -->
+  <div class="walk hidden" id="walk" role="dialog" aria-label="Walk mode"></div>
+  <div class="nudge hidden" id="nudge" role="status"></div>
   <section class="view" id="view-grid">
     <div class="tb" id="toolbar">
       <div class="search">
@@ -748,6 +839,8 @@
         <select id="groupSel" title="Area"></select>
       </div>
       <div class="tbtns">
+        <button class="tbtn" id="bFind" title="Find (Ctrl+F): jump between matching cells"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="tl">Find</span></button>
+        <button class="tbtn" id="bWalk" title="Walk mode: one asset at a time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="1.5" width="10" height="13" rx="2"/><path d="M6 5h4M6 8h4M6 11h2"/></svg><span class="tl">Walk</span></button>
         <button class="tbtn" id="bSheet" title="Sheet options: headers, frozen column, key column"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 6h13M5.5 6v7.5"/></svg><span class="tl">Sheet</span></button>
         <button class="tbtn" id="bCols" title="Show / hide / lock columns"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M6 2.5v11M10 2.5v11"/></svg><span class="tl">Columns</span></button>
         <button class="tbtn" id="bScanSet" title="What happens after each scan / Enter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v10M4 8l4 4 4-4"/></svg><span class="tl" id="scanSetLbl">Enter: down</span></button>
@@ -777,6 +870,17 @@
           <button class="btn ghost" data-action="demo">Try the sample workbook</button>
         </div>
         <p style="margin-top:14px;font-size:13px">Tip: you can also drag a file onto this window.</p>
+      </div>
+      <div class="findbar hidden" id="findBar" role="search" aria-label="Find in sheet">
+        <input id="fdQ" type="text" placeholder="Find in sheet" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Find">
+        <span class="fdn" id="fdN" aria-live="polite"></span>
+        <button id="fdPrev" title="Previous match (Shift+Enter)" aria-label="Previous match">↑</button><button id="fdNext" title="Next match (Enter)" aria-label="Next match">↓</button>
+        <button id="fdOpt" title="Options" aria-label="Find options" aria-expanded="false">⋯</button>
+        <button id="fdX" title="Close (Esc)" aria-label="Close find">×</button>
+        <div class="fdopts hidden" id="fdOpts">
+          <label class="chkrow"><input type="checkbox" id="fdWhole"> Match the whole cell</label>
+          <label class="dlab" for="fdCol">Look in</label><select id="fdCol" class="sel-in"><option value="-1">All columns</option></select>
+        </div>
       </div>
       <div class="undobar" id="undoBar" role="group" aria-label="Undo and redo"><button id="fUndo" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg></button><button id="fRedo" title="Redo" aria-label="Redo" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l3 3-3 3"/><path d="M14 6H6.5a4 4 0 000 8H10"/></svg></button></div>
       <div class="rangebar hidden" id="rangeBar" role="toolbar" aria-label="Range actions"></div>
@@ -870,6 +974,8 @@
           <button class="btn accent" data-action="export-wb" data-needs-file>Export workbook (.xlsx)</button>
           <button class="btn ghost" data-action="export-smart" data-needs-file>Changed rows for Smartsheet (this sheet)</button>
         </div>
+        <p style="margin-top:14px"><b>Export for Data Shuttle</b> writes the entire sheet with your changes as a .csv, every row and column in the sheet's order. A Data Shuttle merge workflow matches rows on the key column and updates only the cells that differ. You can also export just the changed rows.</p>
+        <div class="row"><button class="btn accent" data-action="export-ds" data-needs-file>Export for Data Shuttle (.csv)</button></div>
       </div>
       <div class="panel">
         <h2>Working as a team (offline)</h2>
@@ -919,6 +1025,7 @@
       <div class="panel">
         <h2>Passcode &amp; lock</h2>
         <p>Tommo's data on this device is encrypted with your passcode. Nobody can open it without the passcode or the recovery code, including whoever has the device.</p>
+        <div class="setrow"><span class="setl">Share reminder</span><select id="stRemind" class="sel-in"><option value="1">After 1 hour of unshared edits</option><option value="2">After 2 hours of unshared edits</option><option value="4">After 4 hours of unshared edits</option><option value="8">After 8 hours of unshared edits</option><option value="0">Off</option></select></div>
         <div class="setrow"><span class="setl">Auto-lock</span><select id="stLock" class="sel-in"><option value="5">After 5 minutes idle</option><option value="15">After 15 minutes idle</option><option value="30">After 30 minutes idle</option><option value="60">After 1 hour idle</option><option value="0">Never (only when the app is closed)</option></select></div>
         <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px">
           <button class="btn sm ghost" id="stLockNow">Lock now</button>
@@ -1415,7 +1522,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "6.6";
+const APP_VERSION = "6.10";
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
 let WK = [];            // per sheet: { edits: {er: {c: v}}, meta: {er: {c: {u,t}}}, added }
@@ -1599,6 +1706,7 @@ function setVal(r, c, v, opts = {}){
 }
 const cellLabel = (c, r) => cfg.headerRow ? HEAD[c] : cellRef(r, c);
 function applyChanges(list, opts = {}){
+  FD.stale = true;
   const batch = [];
   for (const [r, c, v] of list) { const ch = setVal(r, c, v); if (ch) batch.push(ch); }
   if (!batch.length) return 0;
@@ -1687,7 +1795,7 @@ function cellStyleCss(s, changed){
    View state: rows, columns, filters, selection
    ===================================================================== */
 const V = { ended: false, rows: [], cols: [], left: [], totalW: 0, sort: null, filters: {}, search: "", terms: [], match: "all", group: "", missing: null, stale: false, editing: false, typed: false, rangeMode: false };
-const S = { r: 0, c: 0, ar: 0, ac: 0, fr: 0, fc: 0 };
+const S = { r: 0, c: 0, ar: 0, ac: 0, fr: 0, fc: 0, extra: [], minus: new Set() };
 let TOUCH = matchMedia("(pointer: coarse)").matches;
 let RH, HH, RNW;
 let COMPACT = false;
@@ -1794,6 +1902,7 @@ function rowPasses(r){
   return true;
 }
 function computeView(keepActiveRow){
+  FD.stale = true; if (FD.q) setTimeout(() => { if (FD.stale && FD.q) { findRun(); renderBody(); } }, 0);
   const prevR = V.rows[S.r];
   const out = [];
   for (let r = 1; r <= nRows(); r++) if (rowPasses(r)) out.push(r);
@@ -1815,7 +1924,32 @@ function computeView(keepActiveRow){
   S.c = S.ac = S.fc = Math.max(0, Math.min(S.c, V.cols.length - 1));
 }
 const rect = () => ({ r1: Math.min(S.ar, S.fr), r2: Math.max(S.ar, S.fr), c1: Math.min(S.ac, S.fc), c2: Math.max(S.ac, S.fc) });
-const isRange = () => { const R = rect(); return R.r1 !== R.r2 || R.c1 !== R.c2; };
+const multiSel = () => S.extra.length > 0 || S.minus.size > 0;
+const isRange = () => { if (multiSel()) return selCells().length > 1; const R = rect(); return R.r1 !== R.r2 || R.c1 !== R.c2; };
+const allRects = () => S.extra.concat([rect()]);
+const inSel = (i, j) => !S.minus.has(i + "," + j) && allRects().some(R => i >= R.r1 && i <= R.r2 && j >= R.c1 && j <= R.c2);
+/* every selected cell once, column by column, top to bottom: the order fills and scans walk in */
+function selCells(){
+  const seen = new Set(), out = [];
+  for (const R of allRects()) for (let j = R.c1; j <= R.c2; j++) for (let i = R.r1; i <= R.r2; i++) {
+    const k = i + "," + j; if (seen.has(k) || S.minus.has(k)) continue; seen.add(k); out.push([i, j]);
+  }
+  return out.sort((x, y) => x[1] - y[1] || x[0] - y[0]);
+}
+function clearMulti(){ S.extra = []; S.minus.clear(); }
+/* Ctrl/⌘ + click (or "+ Add" on touch): keep what's selected and start another range at (i, j).
+   Ctrl-clicking a cell that's already selected takes it out instead. */
+function addRangeAt(i, j){
+  const cur = rect();
+  if (inSel(i, j) && !(cur.r1 === cur.r2 && cur.c1 === cur.c2 && !S.extra.length && S.r === i && S.c === j)) {
+    S.minus.add(i + "," + j);
+    if (!selCells().length) { clearMulti(); setActive(i, j); return; }
+    S.r = i; S.c = j; renderHead(); renderBody(); renderStatus(); if (typeof showRangeBar === "function" && TOUCH) showRangeBar(); return;
+  }
+  S.extra.push(cur); S.minus.delete(i + "," + j);
+  S.r = i; S.c = j; S.ar = S.fr = i; S.ac = S.fc = j; V.ended = false;
+  ensureVisible(i, j); renderHead(); renderBody(); renderStatus(); focusSink();
+}
 
 /* =====================================================================
    Grid rendering (virtualised)
@@ -1828,7 +1962,7 @@ function renderHead(){
   let h = `<div class="ghc corner" style="width:${RNW}px" title="Select all">#</div>`;
   V.cols.forEach((c, j) => {
     const name = HEAD[c], f = V.filters[c], s = V.sort && V.sort.c === c ? (V.sort.dir > 0 ? "▲" : "▼") : "";
-    const ed_ = isEditable(c), selc = V.rows.length && j >= R.c1 && j <= R.c2;
+    const ed_ = isEditable(c), selc = V.rows.length && (multiSel() ? allRects().some(Q => j >= Q.c1 && j <= Q.c2) : j >= R.c1 && j <= R.c2);
     h += `<div class="ghc ${j < NP ? "frz" : ""} ${j === NP - 1 ? "pinlast" : ""} ${ed_ ? "edit" : ""} ${selc ? "selc" : ""} ${cfg.headerRow ? "" : "letters"}" data-hc="${j}" style="width:${colWidth(c)}px;${j < NP ? `left:${V.left[j]}px` : ""}" title="${escH(name)}${ed_ ? "" : " (locked: can't be edited)"}${j < NP ? " · pinned" : ""}">
       <span class="hn" data-hm="${j}">${ed_ ? "" : LOCK_SVG}${escH(name)}</span>${f || (V.missing && V.missing.cols.includes(c)) ? '<i class="fdot"></i>' : ""}${s ? `<i class="srt">${s}</i>` : ""}
       <button class="hm" data-hm="${j}" aria-label="Column options">▾</button><span class="rs" data-rs="${j}"></span></div>`;
@@ -1854,16 +1988,214 @@ function hlText(s, H, c){
   while ((m = re.exec(s))) { if (!m[0]) { re.lastIndex++; continue; } out += escH(s.slice(last, m.index)) + "<mark>" + escH(m[0]) + "</mark>"; last = m.index + m[0].length; }
   return out + escH(s.slice(last));
 }
+/* ================= Find (Ctrl+F): jump between matches without hiding rows ================= */
+const FD = { q: "", list: [], set: null, k: -1, stale: true, whole: false, col: -1 };
+function findRun(){
+  FD.list = []; FD.set = new Set(); FD.stale = false;
+  const q = FD.q.trim().toLowerCase(); if (!q || !WB) { findCount(); return; }
+  const cols = V.cols.map((c, j) => [c, j]).filter(([c]) => !isHidden(c) && (FD.col < 0 || c === FD.col));
+  for (let i = 0; i < V.rows.length; i++) {
+    const r = V.rows[i];
+    for (const [c, j] of cols) {
+      const v = curVal(r, c); if (v === null || v === undefined || v === "") continue;
+      const s = (isBool(c) ? (v === true ? "true" : "false") : displayVal(r, c, v)).toLowerCase();
+      if (FD.whole ? s.trim() === q : s.includes(q)) { FD.list.push([i, j]); FD.set.add(i + "," + j); }
+    }
+  }
+  // start at the first match at or after the active cell
+  FD.k = FD.list.findIndex(([i, j]) => i > S.r || (i === S.r && j >= S.c)); if (FD.k < 0 && FD.list.length) FD.k = 0;
+  findCount();
+}
+function findCount(){
+  const n = FD.list.length, el = $("#fdN");
+  el.textContent = !FD.q.trim() ? "" : n ? `${FD.k + 1} of ${n.toLocaleString()}` : "No matches";
+  el.classList.toggle("none", !!FD.q.trim() && !n);
+  $("#fdPrev").disabled = $("#fdNext").disabled = n < 2 && !(n === 1);
+}
+function findGo(step){
+  if (FD.stale) findRun();
+  if (!FD.list.length) { findCount(); return; }
+  if (step) FD.k = (FD.k + step + FD.list.length) % FD.list.length;
+  const [i, j] = FD.list[FD.k];
+  const keep = $("#findBar").contains(document.activeElement);
+  setActive(i, j); renderBody(); findCount();
+  if (keep) (document.activeElement && $("#findBar").contains(document.activeElement) ? document.activeElement : $("#fdQ")).focus({ preventScroll: true });
+}
+function openFind(){
+  if (!WB) return;
+  if (current !== "grid") show("grid");
+  $("#findBar").classList.remove("hidden"); document.body.classList.add("finding");
+  const col = $("#fdCol"), keep = col.value;
+  col.innerHTML = `<option value="-1">All columns</option>` + V.cols.filter(c => !isHidden(c)).map(c => `<option value="${c}">${escH(HEAD[c])}</option>`).join("");
+  col.value = keep && [...col.options].some(o => o.value === keep) ? keep : "-1";
+  const q = $("#fdQ"); q.focus(); q.select(); FD.stale = true;
+}
+function closeFind(){
+  $("#findBar").classList.add("hidden"); $("#fdOpts").classList.add("hidden"); document.body.classList.remove("finding");
+  FD.q = ""; FD.list = []; FD.set = null; renderBody(); focusSink();
+}
+let fdT = 0;
+$("#fdQ").addEventListener("input", e => { clearTimeout(fdT); fdT = setTimeout(() => { FD.q = e.target.value; findRun(); renderBody(); if (FD.list.length) findGo(0); }, 140); });
+$("#fdQ").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); clearTimeout(fdT); if (FD.q !== e.target.value) { FD.q = e.target.value; findRun(); renderBody(); findGo(0); } else findGo(e.shiftKey ? -1 : 1); }
+  else if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+});
+$("#fdNext").addEventListener("click", () => findGo(1));
+$("#fdPrev").addEventListener("click", () => findGo(-1));
+$("#fdX").addEventListener("click", closeFind);
+$("#fdOpt").addEventListener("click", () => { const o = $("#fdOpts"); o.classList.toggle("hidden"); $("#fdOpt").setAttribute("aria-expanded", !o.classList.contains("hidden")); });
+$("#fdWhole").addEventListener("change", e => { FD.whole = e.target.checked; findRun(); renderBody(); findGo(0); });
+$("#fdCol").addEventListener("change", e => { FD.col = +e.target.value; findRun(); renderBody(); findGo(0); });
+$("#bFind").addEventListener("click", openFind);
+
+/* ================= Walk mode: one asset at a time, built for a phone in a data hall ================= */
+const WALK = { on: false, area: null, list: [], r: 0, all: false, startX: 0, startY: 0 };
+const walkMissing = r => trackedCols().some(c => isMissing(r, c));
+function walkRows(area){
+  const G = cfg.group, out = [];
+  for (let r = 1; r <= nRows(); r++) {
+    if (rowBlank(r)) continue;
+    if (G >= 0 && area !== null && vt(curVal(r, G)).trim() !== area) continue;
+    if (M.excl >= 0 && curVal(r, M.excl) === true) continue;
+    out.push(r);
+  }
+  return out;
+}
+function walkOpen(area, r0){
+  if (!WB) return;
+  if (V.editing) commitEdit();
+  const G = cfg.group;
+  if (area === undefined) area = G >= 0 && V.rows.length ? vt(curVal(V.rows[S.r] || 1, G)).trim() : null;
+  WALK.on = true; WALK.area = area; WALK.list = walkRows(area);
+  const start = r0 && WALK.list.includes(r0) ? r0 : (WALK.list.find(walkMissing) || WALK.list[0]);
+  WALK.r = start || 0;
+  document.body.classList.add("walking"); $("#walk").classList.remove("hidden");
+  walkRender(true);
+}
+function walkClose(){
+  WALK.on = false; document.body.classList.remove("walking"); $("#walk").classList.add("hidden");
+  const i = V.rows.indexOf(WALK.r);
+  if (i >= 0) setActive(i, Math.min(S.c, V.cols.length - 1));
+  else if (WALK.r) toast("That row is hidden by the current filters on the sheet");
+  renderBody(); renderStatus(); focusSink();
+}
+function walkStep(dir, missingOnly){
+  const L = WALK.list, k = L.indexOf(WALK.r);
+  for (let n = 1; n <= L.length; n++) {
+    const r = L[(k + dir * n + L.length * n) % L.length];
+    if (!missingOnly || walkMissing(r)) { WALK.r = r; walkRender(true); return true; }
+  }
+  return false;
+}
+function walkNext(){ if (!walkStep(1, true)) walkRender(true); }
+const walkLeft = () => WALK.list.filter(walkMissing).length;
+function walkRender(focusFirst){
+  const el = $("#walk"), r = WALK.r, G = cfg.group, tracked = trackedCols();
+  const left = walkLeft(), total = WALK.list.length, areaName = WALK.area === null ? "All rows" : (WALK.area || "(blank)");
+  const areas = G >= 0 ? groupValues() : [];
+  const head = `<div class="wkhead">
+      <button class="wkic" data-wk="close" aria-label="Back to the sheet" title="Back to the sheet">${'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>'}</button>
+      ${G >= 0 ? `<label class="wkarea"><span class="sr">${escH(HEAD[G])}</span><select data-wk-area aria-label="${escH(HEAD[G])}">${areas.map(v => `<option ${v === WALK.area ? "selected" : ""} value="${escH(v)}">${escH(v || "(blank)")}</option>`).join("")}</select></label>` : `<b class="wkarea">All rows</b>`}
+      <span class="wkleft">${left ? `<b>${left.toLocaleString()}</b> of ${total.toLocaleString()} left` : "All done"}</span>
+      <button class="wkic" data-wk="undo" aria-label="Undo" title="Undo" ${undoStack.length ? "" : "disabled"}>${'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg>'}</button>
+    </div>`;
+  if (!total) { el.innerHTML = head + `<div class="wkdone"><h2>No rows here</h2><p>Pick another ${escH(G >= 0 ? HEAD[G] : "area")}.</p></div>`; return; }
+  if (!left && !walkMissing(r) && WALK.done) {
+    // suggest the area with the most work left
+    const D = computeMiss(), nxt = D.areas.filter(x => x.name !== WALK.area && x.done < x.rows).sort((x, y) => (y.rows - y.done) - (x.rows - x.done))[0];
+    el.innerHTML = head + `<div class="wkdone"><div class="wkcheck">✓</div><h2>${escH(areaName)} is complete</h2><p>Every asset here has all ${tracked.length} step${tracked.length === 1 ? "" : "s"} filled.</p>
+      ${nxt ? `<button class="btn accent" data-wk-go="${escH(nxt.name)}">Next: ${escH(nxt.name || "(blank)")} · ${(nxt.rows - nxt.done).toLocaleString()} left</button>` : ""}
+      <button class="btn ghost" data-wk="all">Review every asset here</button><button class="btn ghost" data-wk="close">Back to the sheet</button></div>`;
+    return;
+  }
+  WALK.done = false;
+  const k = WALK.list.indexOf(r), descC = HEAD.findIndex(h => /^description$/i.test(h || "")), mfC = HEAD.findIndex(h => /^manufacturer$/i.test(h || ""));
+  const sub = [descC, mfC].filter(c => c >= 0).map(c => vt(curVal(r, c))).filter(Boolean).join(" · ");
+  const steps = tracked.map(c => !isMissing(r, c));
+  const field = c => {
+    const ed_ = isEditable(c), v = curVal(r, c), name = escH(HEAD[c]);
+    if (isBool(c)) return `<label class="wksw ${ed_ ? "" : "ro"}"><span>${name}</span><input type="checkbox" data-wk-c="${c}" ${v === true ? "checked" : ""} ${ed_ ? "" : "disabled"}><i aria-hidden="true"></i></label>`;
+    return `<label class="wkf ${ed_ ? "" : "ro"}"><span>${ed_ ? "" : LOCK_SVG}${name}</span><input type="text" data-wk-c="${c}" value="${escH(editText(r, c))}" ${ed_ ? "" : "readonly"} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="${ed_ ? "Type or scan" : ""}"></label>`;
+  };
+  const others = V.cols.filter(c => !tracked.includes(c) && c !== G && c !== keyCol() && isEditable(c) && !isHidden(c));
+  el.innerHTML = head + `
+    <div class="wkcard" id="wkCard">
+      <div class="wkpos">${k + 1} of ${total.toLocaleString()}${walkMissing(r) ? "" : ` · <span class="wkok">✓ complete</span>`}</div>
+      <h2 class="wkname">${escH(keyText(r))}</h2>
+      ${sub ? `<p class="wksub">${escH(sub)}</p>` : ""}
+      <div class="wksteps" title="${steps.filter(Boolean).length} of ${steps.length} steps filled">${steps.map((s, i) => `<i class="${s ? "on" : ""}" title="${escH(HEAD[tracked[i]])}"></i>`).join("")}</div>
+      <div class="wkfields">${tracked.filter(c => !isBool(c)).map(field).join("")}</div>
+      <div class="wkswitches">${tracked.filter(isBool).map(field).join("")}</div>
+      ${others.length ? `<details class="wkmore"><summary>Other fields (${others.length})</summary><div class="wkfields">${others.filter(c => !isBool(c)).map(field).join("")}</div><div class="wkswitches">${others.filter(isBool).map(field).join("")}</div></details>` : ""}
+    </div>
+    <div class="wknav">
+      <button class="btn ghost" data-wk="prev">‹ Previous</button>
+      <button class="btn accent" data-wk="next">${left && !(left === 1 && walkMissing(r)) ? "Next missing ›" : left ? "Finish ›" : "Next ›"}</button>
+    </div>`;
+  if (focusFirst && !TOUCH) { const f = [...el.querySelectorAll(".wkfields input[data-wk-c]:not([readonly])")].find(x => !x.value) ; if (f) f.focus(); }
+}
+function walkSet(c, val){
+  const n = applyChanges([[WALK.r, c, val]]);
+  if (n) { renderStatus(); renderFbar(); }
+  return n;
+}
+function walkAfterFill(inp){
+  // move to the next empty field; when every step is filled, go on to the next asset that needs work
+  const r = WALK.r;
+  if (!walkMissing(r)) {
+    const card = $("#wkCard"); if (card) card.classList.add("wkflash");
+    setTimeout(() => { if (WALK.r !== r) return; if (walkLeft()) walkNext(); else { WALK.done = true; walkRender(); } }, 450);
+    return;
+  }
+  walkRender();
+  const list = [...$("#walk").querySelectorAll(".wkfields input[data-wk-c]:not([readonly])")];
+  const after = list.slice(list.findIndex(x => +x.dataset.wkC === +inp.dataset.wkC) + 1).concat(list);
+  const f = after.find(x => !x.value); if (f) f.focus();
+}
+$("#walk").addEventListener("keydown", e => {
+  const inp = e.target.closest && e.target.closest("input[type=text][data-wk-c]");
+  if (inp && e.key === "Enter") { e.preventDefault(); const c = +inp.dataset.wkC; walkSet(c, coerce(c, inp.value)); walkAfterFill(inp); }
+  else if (e.key === "Escape") { e.preventDefault(); walkClose(); }
+  else if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) { e.preventDefault(); e.shiftKey ? redo() : undo(); walkRender(); }
+});
+$("#walk").addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches("select[data-wk-area]")) { walkOpen(t.value); return; }
+  if (!t.matches("input[data-wk-c]")) return;
+  const c = +t.dataset.wkC;
+  if (t.type === "checkbox") { walkSet(c, t.checked ? true : (origVal(WALK.r, c) === null ? null : false)); if (!walkMissing(WALK.r)) walkAfterFill(t); else walkRender(); }
+  else walkSet(c, coerce(c, t.value));
+});
+$("#walk").addEventListener("click", e => {
+  const go = e.target.closest("[data-wk-go]"); if (go) { walkOpen(go.dataset.wkGo); return; }
+  const b = e.target.closest("[data-wk]"); if (!b) return;
+  const k = b.dataset.wk;
+  if (k === "close") walkClose();
+  else if (k === "undo") { undo(); walkRender(); }
+  else if (k === "prev") walkStep(-1, false);
+  else if (k === "next") { if (walkLeft()) walkNext(); else { WALK.done = true; walkRender(); } }
+  else if (k === "all") { WALK.done = false; WALK.r = WALK.list[0]; walkRender(true); }
+});
+// swipe left / right on the card to move between assets
+$("#walk").addEventListener("touchstart", e => { if (e.touches.length === 1) { WALK.startX = e.touches[0].clientX; WALK.startY = e.touches[0].clientY; } }, { passive: true });
+$("#walk").addEventListener("touchend", e => {
+  const t = e.changedTouches[0]; if (!t || !e.target.closest("#wkCard") || e.target.closest("input,select,label")) return;
+  const dx = t.clientX - WALK.startX, dy = t.clientY - WALK.startY;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) walkStep(dx < 0 ? 1 : -1, false);
+});
+$("#bWalk").addEventListener("click", () => walkOpen());
+
 function renderBody(){
   if (!WB) { gbody.innerHTML = ""; return; }
   const st = scroller.scrollTop, vh = scroller.clientHeight || 600;
   const first = Math.max(0, Math.floor(st / RH) - 8), last = Math.min(V.rows.length - 1, Math.ceil((st + vh) / RH) + 8);
   const R = rect(), multi = isRange(), NP = V.nPin, keyC = cfg.headerRow ? cfg.key : -1;
+  const MS = multiSel() ? { rows: new Set(allRects().flatMap(Q => Array.from({ length: Q.r2 - Q.r1 + 1 }, (_, k) => Q.r1 + k))) } : null;
   const widths = V.cols.map(colWidth), edt = V.cols.map(isEditable), bl = V.cols.map(isBool);
   const hlRe = searchHighlighter();
   let out = "";
   for (let i = first; i <= last; i++) {
-    const r = V.rows[i]; const inR = i >= R.r1 && i <= R.r2;
+    const r = V.rows[i]; const inR = MS ? MS.rows.has(i) : i >= R.r1 && i <= R.r2;
     out += `<div class="gr" style="top:${HH + i * RH}px;width:${V.totalW}px"><div class="gc rn ${isNewRow(r) ? (rowChanged(r) ? "new" : "") : rowChanged(r) ? "chg" : ""} ${inR ? "selr" : ""}" data-rn="${i}" style="width:${RNW}px">${r - OFF + (cfg.headerRow ? 0 : 1)}</div>`;
     for (let j = 0; j < V.cols.length; j++) {
       const c = V.cols[j], v = curVal(r, c), chg = cellChanged(r, c);
@@ -1873,7 +2205,8 @@ function renderBody(){
       if (!edt[j]) cls += " lock";
       if (chg) cls += " chg";
       if (bl[j]) cls += " b";
-      if (multi && inR && j >= R.c1 && j <= R.c2) cls += " sel";
+      if (multi && inR && (MS ? inSel(i, j) : j >= R.c1 && j <= R.c2)) cls += " sel";
+      if (FD.set && FD.set.has(i + "," + j)) cls += FD.list[FD.k] && FD.list[FD.k][0] === i && FD.list[FD.k][1] === j ? " fdhit fdcur" : " fdhit";
       if (i === S.r && j === S.c) cls += " act";
       if (flashCell && flashCell.r === r && flashCell.c === c) cls += " flash";
       const fx = formulaAt(r, c);
@@ -1949,19 +2282,19 @@ function renderFbar(){
 }
 function renderStatus(){
   if (!WB || !V.rows.length) { $("#gstatus").innerHTML = WB ? "No rows match the filters." : ""; return; }
-  const R = rect(), cells = (R.r2 - R.r1 + 1) * (R.c2 - R.c1 + 1), c = V.cols[S.c], r = V.rows[S.r];
+  const R = rect(), MSL = multiSel() ? selCells() : null, cells = MSL ? MSL.length : (R.r2 - R.r1 + 1) * (R.c2 - R.c1 + 1), c = V.cols[S.c], r = V.rows[S.r];
   const sc = SCAN, mm = meta[r - OFF] && meta[r - OFF][c];
   let sum = "";
   if (cells > 1 && cells < 200000) {
     let n = 0, cnt = 0;
-    for (let i = R.r1; i <= R.r2; i++) for (let j = R.c1; j <= R.c2; j++) { const v = curVal(V.rows[i], V.cols[j]); if (typeof v === "number") { n += v; cnt++; } }
+    for (const [i, j] of (MSL || selCells())) { const v = curVal(V.rows[i], V.cols[j]); if (typeof v === "number") { n += v; cnt++; } }
     if (cnt) sum = `<span>Sum: <b>${(+n.toPrecision(12)).toLocaleString()}</b> · Count: ${cnt}</span>`;
   }
   const enter = sc.dir === "none" ? "stay" : sc.dir === "down" ? "down ↓" : "right →";
   $("#gstatus").innerHTML = `<span><b>${escH(keyText(r))}</b> · ${escH(HEAD[c])}${isEditable(c) ? "" : " (locked)"}</span>` +
     (mm ? `<span>Last edit: <b>${escH(mm.u)}</b> · ${fmtShort(mm.t)}</span>` : "") +
     `<span class="rcount">${V.rows.length.toLocaleString()}${V.rows.length !== nRows() ? " of " + nRows().toLocaleString() : ""} rows</span>` +
-    (cells > 1 ? `<span>Range: <b>${(R.r2 - R.r1 + 1)} × ${(R.c2 - R.c1 + 1)}</b> · ${sc.end === "stop" ? "stops at end" : "wraps"}</span>` : "") + sum +
+    (MSL ? `<span>Selected: <b>${allRects().length} ranges · ${cells.toLocaleString()} cells</b></span>` : cells > 1 ? `<span>Range: <b>${(R.r2 - R.r1 + 1)} × ${(R.c2 - R.c1 + 1)}</b> · ${sc.end === "stop" ? "stops at end" : "wraps"}</span>` : "") + sum +
     `<span>Enter: ${enter}${sc.skipFilled ? " · skip filled" : ""}</span>` +
     (V.ended ? `<span style="color:var(--bad);font-weight:700">■ Range finished. Select new cells</span>` : "") + zoomCtl();
 }
@@ -1987,7 +2320,7 @@ function setActive(i, j, keepRange){
   if (!keepRange && !LP.on) { if (lastCopied && TOUCH) setTimeout(showRangeBar, 0); else hideRangeBar(); }
   i = Math.max(0, Math.min(V.rows.length - 1, i)); j = Math.max(0, Math.min(V.cols.length - 1, j));
   S.r = i; S.c = j; V.ended = false;
-  if (!keepRange) { S.ar = S.fr = i; S.ac = S.fc = j; }
+  if (!keepRange) { S.ar = S.fr = i; S.ac = S.fc = j; clearMulti(); }
   ensureVisible(i, j); renderHead(); renderBody(); renderStatus(); focusSink();
 }
 function extendTo(i, j){
@@ -2003,6 +2336,20 @@ function cellEmpty(i, j){ const r = V.rows[i], c = V.cols[j]; return isBool(c) ?
 function advance(dirOverride){
   const dir = dirOverride || SCAN.dir;
   if (dir === "none") { renderBody(); return true; }
+  if (multiSel()) {
+    const cells = selCells(), back = dir === "left" || dir === "up";
+    let k = cells.findIndex(([i, j]) => i === S.r && j === S.c);
+    const skip = SCAN.skipFilled && (!dirOverride || dirOverride === SCAN.dir);
+    for (let n = 0; n < cells.length; n++) {
+      k += back ? -1 : 1;
+      if (k >= cells.length || k < 0) { if (SCAN.end === "wrap") k = (k + cells.length) % cells.length; else { endReached(true); return false; } }
+      const [i, j] = cells[k];
+      if (!isEditable(V.cols[j])) continue;
+      if (skip && !cellEmpty(i, j)) continue;
+      S.r = i; S.c = j; V.ended = false; ensureVisible(i, j); renderHead(); renderBody(); renderStatus(); focusSink(); return true;
+    }
+    endReached(true); return false;
+  }
   const R = rect(), multi = isRange();
   const horiz = dir === "right" || dir === "left", back = dir === "left" || dir === "up";
   const r1 = multi ? R.r1 : 0, r2 = multi ? R.r2 : V.rows.length - 1, nR = r2 - r1 + 1;
@@ -2072,6 +2419,7 @@ function toggleCells(cells){
   renderBody(); renderStatus(); renderFbar();
 }
 function rangeCells(){
+  if (multiSel()) return selCells().map(([i, j]) => [V.rows[i], V.cols[j], i, j]);
   const R = rect(), out = [];
   for (let i = R.r1; i <= R.r2; i++) for (let j = R.c1; j <= R.c2; j++) out.push([V.rows[i], V.cols[j], i, j]);
   return out;
@@ -2084,6 +2432,7 @@ function clearRange(){
 }
 let lastCopied = null, lastCopiedN = 0;
 function copyRange(quiet){
+  if (multiSel()) { toast("Copy needs one rectangular block. Select a single range to copy", true); return false; }
   const R = rect(), lines = [];
   for (let i = R.r1; i <= R.r2; i++) { const a = []; for (let j = R.c1; j <= R.c2; j++) a.push(displayVal(V.rows[i], V.cols[j], curVal(V.rows[i], V.cols[j]))); lines.push(a.join("\t")); }
   const txt = lines.join("\n"); lastCopied = txt; lastCopiedN = (R.r2 - R.r1 + 1) * (R.c2 - R.c1 + 1); cutSrc = null;
@@ -2120,7 +2469,20 @@ function seriesOf(v, k){
   const num = m[1].length > 1 && m[1][0] === "0" ? String(n).padStart(m[1].length, "0") : String(n);
   return s.slice(0, m.index) + num + s.slice(m.index + m[1].length);
 }
+function selByCol(){ const m = new Map(); for (const [i, j] of selCells()) { if (!m.has(j)) m.set(j, []); m.get(j).push(i); } return m; }
+function fillMulti(kind, step){
+  const list = []; let noNum = 0;
+  for (const [j, rows] of selByCol()) {
+    const c = V.cols[j]; if (!isEditable(c) || rows.length < 2) continue;
+    const src = curVal(V.rows[rows[0]], c);
+    if (kind === "series") { if (isBool(c) || seriesOf(src, 0) === null) { noNum++; continue; } }
+    rows.slice(1).forEach((i, k) => { const nv = kind === "series" ? seriesOf(src, (k + 1) * step) : src; if (nv !== null) list.push([V.rows[i], c, nv]); });
+  }
+  const n = applyChanges(list); renderBody(); renderStatus(); renderFbar();
+  toast(n ? `Filled ${n} cell(s)${kind === "series" ? " as a series" : ""} across the selection${noNum ? " · skipped columns with no number" : ""}` : noNum ? "The first cell has no number to count from" : "Nothing to change", !n);
+}
 function fillSeries(step){
+  if (multiSel()) { fillMulti("series", step); return; }
   const R = rect(); if (R.r1 === R.r2) { toast("Select more than one row", true); return; }
   const list = []; let locked = 0, noNum = 0;
   for (let j = R.c1; j <= R.c2; j++) {
@@ -2149,6 +2511,15 @@ function fillWith(){
   $("#fwV").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
 }
 function rangeInfo(){
+  if (multiSel()) {
+    const byCol = selByCol(), cols = [...byCol.keys()].map(j => V.cols[j]);
+    const ed_ = cols.filter(isEditable), bools = ed_.filter(isBool), texts = ed_.filter(c => !isBool(c));
+    const tall = [...byCol.values()].some(r => r.length > 1);
+    const firstJ = [...byCol.keys()].find(j => texts.includes(V.cols[j]));
+    const first = firstJ === undefined ? null : curVal(V.rows[byCol.get(firstJ)[0]], V.cols[firstJ]);
+    return { multi: true, nR: allRects().length, n: selCells().length, rows: tall ? 2 : 1, bools, texts, first,
+      series: [...byCol.entries()].some(([j, r]) => r.length > 1 && texts.includes(V.cols[j]) && seriesOf(curVal(V.rows[r[0]], V.cols[j]), 0) !== null) };
+  }
   const R = rect(), cols = []; for (let j = R.c1; j <= R.c2; j++) cols.push(V.cols[j]);
   const ed_ = cols.filter(isEditable), bools = ed_.filter(isBool), texts = ed_.filter(c => !isBool(c));
   const first = texts.length ? curVal(V.rows[R.r1], texts[0]) : null;
@@ -2174,13 +2545,15 @@ function showRangeBar(){
     I.series && I.rows > 1 ? `<button data-ra="seriesdown">Fill series counting down</button>` : "",
     I.texts.length ? `<button data-ra="with">Fill with…</button>` : "",
     I.bools.length ? `<button data-ra="${main.some(x => x.includes('"check"')) ? "uncheck" : "check"}">${main.some(x => x.includes('"check"')) ? "Uncheck all" : "Check all"}</button>` : "",
-    `<button data-ra="copy">Copy</button>`,
+    I.multi ? "" : `<button data-ra="copy">Copy</button>`,
     I.bools.length + I.texts.length ? `<button data-ra="clear" class="danger">Clear</button>` : ""].join("");
-  bar.innerHTML = `<span class="rbn">${I.n.toLocaleString()} cells</span>${main.join("")}<span class="rbmore"><button data-ra="more" aria-haspopup="true">More</button><span class="rbmenu hidden" id="rbMenu">${more}</span></span><button data-ra="close" class="rbx" aria-label="Close">×</button>`;
+  const addBtn = `<button data-ra="add" class="rbadd ${LP.add ? "on" : ""}" aria-pressed="${!!LP.add}" title="Add more cells or ranges to the selection">${LP.add ? "Done adding" : "+ Add"}</button>`;
+  bar.innerHTML = `<span class="rbn">${I.multi ? `${I.nR} ranges · ` : ""}${I.n.toLocaleString()} cells</span>${TOUCH ? addBtn : ""}${main.join("")}<span class="rbmore"><button data-ra="more" aria-haspopup="true">More</button><span class="rbmenu hidden" id="rbMenu">${more}</span></span><button data-ra="close" class="rbx" aria-label="Close">×</button>`;
   bar.classList.remove("hidden"); document.body.classList.add("rbon");
 }
 function hideRangeBar(){ const b = $("#rangeBar"); if (b) b.classList.add("hidden"); document.body.classList.remove("rbon"); }
 function fillSel(down){
+  if (multiSel() && down) { fillMulti("down"); return; }
   if (!V.rows.length) return;
   const R = rect(), list = []; let locked = 0;
   if (down) {
@@ -2267,7 +2640,7 @@ function gridKey(e){
   if (mod && lk === "x") { e.preventDefault(); cutRange(); return; }
   if (mod && lk === "d") { e.preventDefault(); fillSel(true); return; }
   if (mod && lk === "r") { e.preventDefault(); fillSel(false); return; }
-  if (mod && lk === "f") { e.preventDefault(); $("#q").focus(); $("#q").select(); return; }
+  if (mod && lk === "f") { e.preventDefault(); openFind(); return; }
   if (mod && (k === ";" || k === ":")) { e.preventDefault(); insertText(k === ":" || e.shiftKey ? timeText() : todayText()); return; }
   if (mod && k === " ") { e.preventDefault(); S.ar = 0; S.fr = V.rows.length - 1; renderHead(); renderBody(); renderStatus(); return; }
   if (e.shiftKey && !mod && k === " ") { e.preventDefault(); S.ac = 0; S.fc = V.cols.length - 1; renderHead(); renderBody(); renderStatus(); return; }
@@ -2296,7 +2669,7 @@ function gridKey(e){
     case "Tab": e.preventDefault(); advance(e.shiftKey ? "left" : "right"); break;
     case "F2": e.preventDefault(); startEdit(editText(V.rows[S.r], V.cols[S.c]), { keyboard: true }); break;
     case "Delete": case "Backspace": e.preventDefault(); clearRange(); break;
-    case "Escape": if (isRange()) { e.preventDefault(); setActive(S.r, S.c); } break;
+    case "Escape": if (isRange() || multiSel()) { e.preventDefault(); LP.add = false; setActive(S.r, S.c); } break;
     case " ": if (isBool(V.cols[S.c])) { e.preventDefault(); toggleCells(isRange() ? rangeCells() : [[V.rows[S.r], V.cols[S.c]]]); } break;
   }
 }
@@ -2304,7 +2677,7 @@ ed.addEventListener("keydown", gridKey);
 /* Keys that arrive while the cell editor isn't focused (touch devices, after clicking a button, Bluetooth scanners on an iPad):
    send them to the sheet so typing or scanning still lands in the selected cell. Also takes over Ctrl +/-/0 for grid zoom. */
 window.addEventListener("keydown", e => {
-  if (e.defaultPrevented || current !== "grid" || !WB || dlg.open || !$("#login").classList.contains("hidden")) return;
+  if (e.defaultPrevented || current !== "grid" || !WB || dlg.open || WALK.on || !$("#login").classList.contains("hidden")) return;
   const mod = e.ctrlKey || e.metaKey;
   if (mod && !e.altKey && (e.key === "=" || e.key === "+" || e.key === "-" || e.key === "_" || e.key === "0")) { e.preventDefault(); zoomStep(e.key === "0" ? 0 : e.key === "-" || e.key === "_" ? -1 : 1); return; }
   if (e.target === ed) return;
@@ -2343,6 +2716,7 @@ canvas.addEventListener("pointerdown", e => {
     e.preventDefault();
     const i = +cell.dataset.vr, j = +cell.dataset.vc;
     if (e.target.dataset.chk && isEditable(V.cols[j])) { setActive(i, j); toggleCells([[V.rows[i], V.cols[j]]]); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey) { addRangeAt(i, j); if (inSel(i, j)) drag = { i, j }; return; }
     if (e.shiftKey) extendTo(i, j); else setActive(i, j);
     drag = { i, j };
   } else if (!pinch && Date.now() - pinchEndedAt > 300) {
@@ -2356,7 +2730,8 @@ function lpDisarm(){ clearTimeout(LP.armT); LP.armT = 0; if (LP.armEl) { LP.armE
 function lpStart(i, j){
   if (!tap || pinch) return;
   tap = null; LP.on = true; lpDisarm(); hideRangeBar();
-  setActive(i, j); document.body.classList.add("lpsel");
+  if (LP.add && WB) addRangeAt(i, j); else { LP.add = false; setActive(i, j); }
+  document.body.classList.add("lpsel");
   if (navigator.vibrate) navigator.vibrate(12);
 }
 function lpMove(x, y){
@@ -2409,6 +2784,7 @@ window.addEventListener("pointerup", () => {
   const i = +t.cell.dataset.vr, j = +t.cell.dataset.vc;
   if (t.chk && isEditable(V.cols[j]) && !V.rangeMode) { setActive(i, j); toggleCells([[V.rows[i], V.cols[j]]]); return; }
   if (V.rangeMode) { extendTo(i, j); return; }
+  if (LP.add) { addRangeAt(i, j); showRangeBar(); return; }
   const now = Date.now();
   if (now - lastTap.t < 380 && lastTap.i === i && lastTap.j === j) {
     lastTap.t = 0; setActive(i, j);
@@ -2456,6 +2832,10 @@ window.addEventListener("blur", () => { if (rs) endResize(); });
 ghead.addEventListener("dblclick", e => { const h = e.target.closest("[data-rs]"); if (!h) return; delete cfg.widths[V.cols[+h.dataset.rs]]; saveCfg(); renderGrid(); });
 ghead.addEventListener("click", e => {
   if (rsSuppressClick || e.target.closest("[data-rs]")) return;
+  const hc = e.target.closest("[data-hc]");
+  if (hc && (e.ctrlKey || e.metaKey) && !e.target.closest("button.hm") && V.rows.length) {
+    const j = +hc.dataset.hc; addRangeAt(0, j); S.fr = V.rows.length - 1; renderHead(); renderBody(); renderStatus(); return;
+  }
   const m = e.target.closest("[data-hm]"); if (m) openColMenu(+m.dataset.hm);
 });
 
@@ -3382,6 +3762,89 @@ async function exportSmartsheetRows(){
   lastExport = Date.now(); saveWork();
   toast(`Saved ${name} (${out.length - 1} rows)`);
 }
+/* ================= Export for Data Shuttle =================
+   A CSV for a Data Shuttle *merge* workflow: one row per changed asset, matched on the key column.
+   Only edited rows go in, so a stale export can't roll back other people's newer Smartsheet edits on untouched rows. */
+function dsAnalyze(since, entire){
+  const k = cfg.key, counts = new Map();
+  for (let r = 1; r <= nRows(); r++) { if (rowBlank(r)) continue; const v = vt(curVal(r, k)).trim(); if (v) counts.set(v, (counts.get(v) || 0) + 1); }
+  const W = WK[A], rows = [], dup = [], blank = [], cleared = [], fx = [];
+  let newRows = 0;
+  for (let r = 1; r <= nRows(); r++) {
+    if (rowBlank(r)) continue;
+    if (!entire && !rowChanged(r)) continue;
+    const er = r - OFF, m = W.meta[er] || {};
+    if (!entire && since && !Object.values(m).some(x => x.t > since) && !isNewRow(r)) continue;
+    const key = vt(curVal(r, k)).trim();
+    if (!key) { blank.push(r); continue; }
+    if (counts.get(key) > 1) { dup.push(key); continue; }
+    if (isNewRow(r)) newRows++;
+    const e = edits[er] || {};
+    for (const cs in e) { const c = +cs; if (e[cs] === null && origVal(r, c) !== null && origVal(r, c) !== "") cleared.push(`${key} · ${HEAD[c]}`); if (e[cs] && typeof e[cs] === "object" && "fx" in e[cs]) fx.push(`${key} · ${HEAD[c]}`); }
+    rows.push(r);
+  }
+  return { rows, dup: [...new Set(dup)], blank, cleared, fx, newRows, changed: rows.filter(r => rowChanged(r)).length };
+}
+const csvCell = v => {
+  if (v === null || v === undefined) return "";
+  if (v === true) return "true"; if (v === false) return "false";
+  if (typeof v === "object" && "d" in v) { const d = new Date(Math.round((v.d - 25569) * 864e5)); return d.toISOString().slice(0, 10); }
+  if (typeof v === "object") return "";
+  const s = String(v);
+  return /[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+function openDataShuttle(){
+  if (V.editing) commitEdit();
+  if (cfg.key < 0) { toast("Pick the key column first (Sheet options → Key column)", true); return; }
+  const W = WK[A], since = W.dsAt || 0;
+  const A1 = dsAnalyze(since), A0 = since ? dsAnalyze(0) : A1, AE = dsAnalyze(0, true);
+  const ed = V.cols.filter(c => isEditable(c) && c !== cfg.key && !isHidden(c));
+  const list = (arr, n = 6) => arr.slice(0, n).map(escH).join(", ") + (arr.length > n ? ` and ${arr.length - n} more` : "");
+  const warn = X => [
+    X.dup.length ? `<li><b>${X.dup.length} key${X.dup.length === 1 ? "" : "s"} used on more than one row</b>, so those rows are left out (Data Shuttle can't tell them apart): ${list(X.dup)}. Make them unique in Smartsheet, or use a unique key column.</li>` : "",
+    X.blank.length ? `<li><b>${X.blank.length} changed row${X.blank.length === 1 ? "" : "s"} with a blank ${escH(HEAD[cfg.key])}</b> are left out.</li>` : "",
+    X.cleared.length ? `<li><b>${X.cleared.length} cell${X.cleared.length === 1 ? " was" : "s were"} cleared.</b> Data Shuttle may not erase values from a blank cell, so clear these by hand in Smartsheet: ${list(X.cleared)}.</li>` : "",
+    X.fx.length ? `<li><b>${X.fx.length} formula${X.fx.length === 1 ? "" : "s"}</b> go out blank; Data Shuttle writes values, not formulas: ${list(X.fx)}.</li>` : "",
+    X.newRows ? `<li><b>${X.newRows} new row${X.newRows === 1 ? "" : "s"}.</b> Turn on “Add rows” in the workflow, or they'll be skipped.</li>` : ""].join("");
+  openDlg("Export for Data Shuttle", `<div class="dsx">
+    <p>Rows are matched on <b>${escH(HEAD[cfg.key])}</b>. Your workflow should only update cells that differ from the sheet.</p>
+    <label class="dlab">Rows</label>
+    <label class="chkrow"><input type="radio" name="dsR" value="entire" checked> <span>Entire sheet with your changes: <b>${AE.rows.length.toLocaleString()}</b> rows, <b>${AE.changed.toLocaleString()}</b> changed</span></label>
+    ${since ? `<label class="chkrow"><input type="radio" name="dsR" value="since"> Only rows changed since the last Data Shuttle export (${fmtStamp(since)}): <b>${A1.rows.length.toLocaleString()}</b></label>` : ""}
+    <label class="chkrow"><input type="radio" name="dsR" value="all"> Only rows changed on this device: <b>${A0.rows.length.toLocaleString()}</b></label>
+    <label class="dlab">Columns</label>
+    <label class="chkrow"><input type="radio" name="dsC" value="every" checked> Every column, in the sheet's order (matches the master sheet)</label>
+    <label class="chkrow"><input type="radio" name="dsC" value="ed"> ${escH(HEAD[cfg.key])} + the ${ed.length} editable column${ed.length === 1 ? "" : "s"}</label>
+    <div id="dsBlankOpt" class="hidden"><label class="dlab">Cells you didn't change in those rows</label>
+    <label class="chkrow"><input type="radio" name="dsU" value="cur" checked> Fill with the current value</label>
+    <label class="chkrow"><input type="radio" name="dsU" value="blank"> Leave blank (only if your workflow skips blank cells; test it first)</label></div>
+    <label class="chkrow"><input type="checkbox" id="dsWho"> Add “Changed By” and “Changed At” columns (leave them unmapped, or map to columns you create)</label>
+    <div id="dsWarn">${warn(AE) ? `<ul class="dswarn">${warn(AE)}</ul>` : ""}</div>
+  </div>`, `<button class="btn ghost" data-close>Cancel</button><button class="btn accent" data-ds="go">Save .csv</button>`);
+  const pick = () => { const v = document.querySelector("[name=dsR]:checked").value; return v === "entire" ? AE : v === "since" ? A1 : A0; };
+  const upd = () => { const X = pick(); $("#dsWarn").innerHTML = warn(X) ? `<ul class="dswarn">${warn(X)}</ul>` : ""; $("#dsBlankOpt").classList.toggle("hidden", document.querySelector("[name=dsR]:checked").value === "entire"); };
+  document.querySelectorAll("[name=dsR]").forEach(x => x.addEventListener("change", upd));
+  dlgHandler = async e => {
+    const btn = e.type === "click" && e.target.closest && e.target.closest("[data-ds]"); if (!btn) return;
+    const X = pick(), entire = X === AE;
+    const cv = document.querySelector("[name=dsC]:checked").value;
+    const cols = cv === "ed" ? [cfg.key, ...ed] : HEAD.map((h, i) => [h, i]).filter(([h]) => h !== null && h !== undefined && String(h).trim() !== "").map(([, i]) => i);
+    const blankU = !entire && document.querySelector("[name=dsU]:checked").value === "blank", who = $("#dsWho").checked;
+    if (!X.rows.length) { toast("No changed rows to export", true); return; }
+    const lines = [[...cols.map(c => HEAD[c]), ...(who ? ["Changed By", "Changed At"] : [])].map(csvCell).join(",")];
+    for (const r of X.rows) {
+      const e = edits[r - OFF] || {}, m = lastMeta(SH, A, r - OFF);
+      const vals = cols.map(c => { if (c === cfg.key) return curVal(r, c); if (blankU && !(c in e) && !isNewRow(r)) return null; const v = curVal(r, c); return v && typeof v === "object" && "fx" in v ? null : v; });
+      if (who) vals.push(m ? m.u : "", m ? new Date(m.t).toISOString().replace("T", " ").slice(0, 16) : "");
+      lines.push(vals.map(csvCell).join(","));
+    }
+    const name = `${safeFile(SH.name)}_DataShuttle${entire ? "_Full" : ""}_${stamp()}.csv`;
+    closeDlg();
+    if (!(await saveFile(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }), name))) return;
+    W.dsAt = Date.now(); lastExport = Date.now(); saveWork(); if (typeof checkNudge === "function") checkNudge();
+    toast(`Saved ${name} · ${X.rows.length.toLocaleString()} row${X.rows.length === 1 ? "" : "s"}${entire ? ` (${X.changed.toLocaleString()} changed)` : ""}${X.dup.length + X.blank.length ? ` · ${X.dup.length + X.blank.length} left out` : ""}`);
+  };
+}
 async function exportLog(){
   if (!log.length) { toast("No changes logged yet."); return; }
   const out = [["When", "Person", "Sheet", "Asset / Row", "Column", "Was", "Now"], ...log.map(e => [fmtStamp(e.t), e.u || "Unknown", e.s || "", e.k, e.c, e.o, e.n])];
@@ -3715,7 +4178,7 @@ function renderLock(mode){
   const pass = (id, label, ac) => `<label>${label}<input id="${id}" type="password" autocomplete="${ac}" minlength="${MINPASS}" required></label>`;
   const err = `<div class="lerr" id="lgErr"></div>`;
   if (mode === "setup") body.innerHTML = `<h2>Set up Tommo on this device</h2>
-      <p>Pick a passcode for this device (at least ${MINPASS} characters). It encrypts everything Tommo keeps here, and you'll enter it each time you open the app.</p>
+      <p>Pick a passcode for this device (at least ${MINPASS} characters). You'll enter it each time you open the app.</p>
       ${nameField}${pass("lgPass", "New passcode", "new-password")}${pass("lgPass2", "Type it again", "new-password")}${err}
       <button class="btn accent" type="submit">Create passcode</button>`;
   else if (mode === "code") body.innerHTML = `<h2>Save your recovery code</h2>
@@ -3807,17 +4270,49 @@ $("#loginForm").addEventListener("submit", async e => {
 /* auto-lock after the chosen idle time; locking reloads the app so nothing stays in memory */
 let lastAct = Date.now();
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
-async function lockNow(){
+/* ---- reminder to share changes: oldest unshared edit older than prefs.remindH hours ---- */
+let nudgeSnooze = 0;
+function oldestUnshared(){
+  const t = Math.max(lastExport || 0, lastShare || 0); let o = 0;
+  for (const e of log) if (e.t > t && !String(e.n).includes("(merged)") && (!o || e.t < o)) o = e.t;
+  return o;
+}
+function checkNudge(){
+  const el = $("#nudge"), h = prefs.remindH === undefined ? 2 : +prefs.remindH;
+  if (!WB || !h || !Vault.unlocked && !Vault.plain) { el.classList.add("hidden"); return; }
+  const n = unsavedCount(), o = oldestUnshared();
+  if (!n || !o || Date.now() - o < h * 3600e3 || Date.now() < nudgeSnooze) { el.classList.add("hidden"); return; }
+  const hrs = Math.floor((Date.now() - o) / 3600e3);
+  el.innerHTML = `<span class="ndot"></span><span><b>${n.toLocaleString()} change${n === 1 ? "" : "s"}</b> not shared yet · oldest is ${hrs >= 1 ? `${hrs} hour${hrs === 1 ? "" : "s"}` : "under an hour"} old</span><button class="btn sm accent" data-ng="share">Share now</button><button class="btn sm ghost" data-ng="later">Later</button>`;
+  el.classList.remove("hidden");
+}
+$("#nudge").addEventListener("click", async e => {
+  const b = e.target.closest("[data-ng]"); if (!b) return;
+  if (b.dataset.ng === "later") { nudgeSnooze = Date.now() + 3600e3; checkNudge(); return; }
+  if (await shareChanges()) { nudgeSnooze = 0; checkNudge(); }
+});
+setInterval(checkNudge, 60e3); document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNudge(); });
+async function lockNow(force){
+  if (!force && WB && unsavedCount() && (prefs.remindH === undefined || +prefs.remindH)) {
+    const n = unsavedCount();
+    openDlg("Lock Tommo", `<p style="margin:0 0 8px">You have <b>${n.toLocaleString()} change${n === 1 ? "" : "s"}</b> that haven't been shared or exported yet.</p><p style="color:var(--muted);margin:0">They stay safe on this device either way. Share them now so a teammate or the merge has them too?</p>`,
+      `<button class="btn ghost" data-lk="lock">Lock anyway</button><button class="btn accent" data-lk="share">Share, then lock</button>`);
+    dlgHandler = async e => { const b = e.type === "click" && e.target.closest && e.target.closest("[data-lk]"); if (!b) return; closeDlg(); if (b.dataset.lk === "share" && !(await shareChanges())) return; lockNow(true); };
+    return;
+  }
+  return lockNowReal();
+}
+async function lockNowReal(){
   if (!Vault.unlocked || Vault.plain) { signOut(); return; }
   if (V.editing) commitEdit();
   clearTimeout(saveTimer); await saveWork();
   logSession("Locked"); savePrefs();
   Vault.lock(); location.reload();
 }
-function checkIdle(){
+function checkIdle(){ /* auto-lock never waits on the share prompt */
   const m = prefs.lockMin === undefined ? 15 : +prefs.lockMin;
   if (!m || !Vault.unlocked || Vault.plain || !$("#login").classList.contains("hidden")) return;
-  if (Date.now() - lastAct > m * 60000) lockNow();
+  if (Date.now() - lastAct > m * 60000) lockNow(true);
 }
 setInterval(checkIdle, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkIdle(); });
@@ -3943,6 +4438,7 @@ document.addEventListener("click", async e => {
   if (act === "open") $("#fileIn").click();
   if (act === "demo") { if (!WB || confirm("Replace what's open with the sample workbook?")) { await loadWorkbook(sampleBook(), "Sample workbook (made up).xlsx"); toast("Opened the sample workbook"); } }
   if (act === "export-wb") exportWorkbook();
+  if (act === "export-ds") { if (!cfg.headerRow) { toast("Turn on “First row is column headers” for this sheet first", true); return; } openDataShuttle(); return; }
   if (act === "export-smart") { if (!cfg.headerRow) { toast("Turn on “First row is column headers” for this sheet first", true); return; } exportSmartsheetRows(); }
   if (act === "export-log") exportLog();
   if (act === "share") shareChanges();
@@ -4013,7 +4509,8 @@ $("#rangeBar").addEventListener("click", e => {
   const b = e.target.closest("[data-ra]"); if (!b) return;
   const k = b.dataset.ra;
   if (k === "more") { $("#rbMenu").classList.toggle("hidden"); return; }
-  if (k === "close") { hideRangeBar(); setActive(S.r, S.c); return; }
+  if (k === "close") { LP.add = false; hideRangeBar(); setActive(S.r, S.c); return; }
+  if (k === "add") { LP.add = !LP.add; toast(LP.add ? "Adding: hold and drag for another range, or tap cells to add or remove them" : "Done adding"); showRangeBar(); return; }
   if (k === "down") fillSel(true); else if (k === "series") fillSeries(1); else if (k === "seriesdown") fillSeries(-1);
   else if (k === "check") setChecks(true); else if (k === "uncheck") setChecks(false);
   else if (k === "copy") { copyRange(true); toast("Copied. Tap a cell or select a range, then Paste"); }
@@ -4090,6 +4587,7 @@ function renderSettings(){
   $("#appVer").textContent = `Tommo · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
   $("#stName").value = prefs.current || "";
   $("#stLock").value = String(prefs.lockMin === undefined ? 15 : prefs.lockMin);
+  $("#stRemind").value = String(prefs.remindH === undefined ? 2 : prefs.remindH);
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
   $("#stPalette").innerHTML = PALETTES.map(([k, n, h, ac]) => `<button class="sw ${k === (prefs.palette || "ocean") ? "on" : ""}" data-p="${k}" title="${n}"><i style="background:linear-gradient(135deg,${h} 0 55%,${ac} 55%)"></i><span>${n}</span></button>`).join("");
   document.querySelectorAll("#stLayout button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.layout || "auto")));
@@ -4119,6 +4617,7 @@ $("#stSave").addEventListener("click", () => {
 $("#stName").addEventListener("keydown", e => { if (e.key === "Enter") $("#stSave").click(); });
 $("#stOut").addEventListener("click", () => lockNow());
 $("#stLockNow").addEventListener("click", () => lockNow());
+$("#stRemind").addEventListener("change", e => { prefs.remindH = +e.target.value; savePrefs(); toast(+e.target.value ? `You'll get a reminder after ${e.target.selectedOptions[0].text.replace("After ", "")}` : "Share reminders are off"); checkNudge(); });
 $("#stLock").addEventListener("change", e => { prefs.lockMin = +e.target.value; savePrefs(); toast(+e.target.value ? `Tommo locks after ${e.target.selectedOptions[0].text.replace("After ", "").replace(" idle", "")} without use` : "Tommo locks only when the app is closed"); });
 function passDialog(title, fields, okText, onOk){
   openDlg(title, fields.map(([id, label]) => `<label class="dlab">${label}<input id="${id}" type="password" class="sel-in" style="width:100%;margin-top:4px" autocomplete="off"></label>`).join("") + `<div class="lerr" id="pdErr"></div>`,
